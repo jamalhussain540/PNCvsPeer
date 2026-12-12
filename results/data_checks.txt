@@ -1,0 +1,18 @@
+PNC vs Peers data checks
+[PASS] all banks present: 9 banks
+[PASS] complete quarterly grid: 68 quarters for each bank, no gaps
+[PASS] required fields filled: 16 fields, 0 nulls
+[PASS] dollar units look like thousands: assets range 51,111,245 to 705,554,946 (thousands of dollars)
+[PASS] NIM field equals interest income minus interest expense: all 612 rows within 0.5% (max 0.00e+00)
+[PASS] year-to-date totals never fall within a year: ok
+[PASS] SQL quarterly flows match independent recomputation: 3672 values identical
+[PASS] quarterly interest income > 0: 603 rows ok
+[WARN] quarterly interest expense >= 0 (negative is real but rare, review): 1 found: HBAN 2021-03 -118,334
+[PASS] interest-bearing + non-interest-bearing = domestic deposits: 0 rows off by more than 1% (max 0.00%)
+[WARN] derived ratios inside plausible ranges: fund_cost: 1 rows outside [0,8]
+[PASS] our margin (NIMY) vs FDIC reported: median abs diff 0.000 pp, max 0.712 pp over 603 rows
+[PASS] our net charge-off rate (NTLNLSR) vs FDIC reported: median abs diff 0.000 pp, max 0.070 pp over 603 rows
+[WARN] asset jumps over 6% in one quarter (possible mergers, review): 29 found: MTB 2011-06 +14.2%, MTB 2014-09 +7.1%, MTB 2015-12 +25.7%, MTB 2020-06 +12.1%, MTB 2022-06 +36.3%, PNC 2012-03 +9.3%, PNC 2020-03 +9.1%, PNC 2021-12 +19.4%, PNC 2026-06 +7.4%, USB 2020-03 +9.7%, USB 2023-06 +13.5%, HBAN 2016-09 +35.9%, HBAN 2021-06 +39.4%, HBAN 2025-12 +6.9%, HBAN 2026-03 +26.8%, FITB 2019-06 +13.4%, FITB 2020-03 +9.5%, FITB 2020-06 +9.6%, FITB 2026-03 +38.5%, TFC 2015-09 +9.2%, TFC 2019-12 +100.6%, TFC 2020-03 +7.3%, RF 2020-06 +8.1%, KEY 2016-12 +32.7%, KEY 2020-03 +8.1%
+[WARN] macro series cover every bank quarter: UNRATE: 1 quarters with a few missing readings, e.g. ['2025-12-31']
+
+Summary: 15 checks, 0 FAIL, 4 WARN

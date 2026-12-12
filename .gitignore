@@ -1,0 +1,8 @@
+# local environment and temporary files
+.venv/
+venv/
+__pycache__/
+*.pyc
+# raw downloads and the local database are rebuilt by the scripts
+data/raw/
+results/bank.duckdb
