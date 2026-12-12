@@ -79,3 +79,5 @@ If a download fails, see the manual fallback in [DATA_NOTES.md](DATA_NOTES.md).
 [FDIC BankFind Suite API](https://api.fdic.gov) and [FRED](https://fred.stlouisfed.org) (Federal Reserve Bank of St. Louis). Both are public. The raw downloads are not stored in this repo; the scripts fetch them.
 
 Not yet done: a step that reads management guidance from earnings text with the Claude API, and a Tableau dashboard.
+
+The code is released under the MIT License (see [LICENSE](LICENSE)). The FDIC and FRED data are not included and keep their own terms.
